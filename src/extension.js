@@ -304,17 +304,25 @@ function activate(context) {
     statusBarItem.command = 'emoji-log.addEmojis';
     context.subscriptions.push(statusBarItem);
 
-    // ── One-time Workspace Prompt ────────────────────────────────────────────
-    const hasPrompted = context.workspaceState.get('hasPromptedEmojiScan', false);
-    if (!hasPrompted && vscode.workspace.workspaceFolders) {
-        vscode.window.showInformationMessage(
-            '🎉 Emoji Log Assistant: Add emojis to all log statements in this project?',
-            'Yes, do it!', 'No, thanks'
-        ).then(sel => {
-            if (sel === 'Yes, do it!') processWorkspace();
-            if (sel) context.workspaceState.update('hasPromptedEmojiScan', true);
-        });
-    }
+    // ── One-time Workspace Prompt (with Delay for reliability) ───────────────
+    setTimeout(() => {
+        const hasPrompted = context.workspaceState.get('hasPromptedEmojiScan', false);
+        const folders = vscode.workspace.workspaceFolders;
+
+        if (!hasPrompted && folders && folders.length > 0) {
+            vscode.window.showInformationMessage(
+                `🎉 Emoji Log Assistant: Open project detected! Add emojis to all log statements in "${folders[0].name}"?`,
+                'Yes, do it!', 'No, thanks'
+            ).then(sel => {
+                if (sel === 'Yes, do it!') {
+                    processWorkspace();
+                }
+                if (sel) {
+                    context.workspaceState.update('hasPromptedEmojiScan', true);
+                }
+            });
+        }
+    }, 2000);
 
     // ── Real-time: Typing + AI Paste ─────────────────────────────────────────
     let typingListener = vscode.workspace.onDidChangeTextDocument(event => {
