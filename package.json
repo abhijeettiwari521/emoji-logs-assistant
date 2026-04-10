@@ -2,7 +2,7 @@
   "name": "emoji-log-assistant",
   "displayName": "Emoji Log Assistant - Smart Emoji Logs",
   "description": "Automatically adds meaningful emojis to your logs, console.log, print, and debug statements. The most advanced emoji log assistant for all programming languages.",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "publisher": "abhijeettiwari",
   "author": {
     "name": "Abhijeet Tiwari"
@@ -39,6 +39,13 @@
     "auto-emoji"
   ],
   "activationEvents": [
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:python",
+    "onLanguage:java",
+    "onLanguage:go",
     "onStartupFinished"
   ],
   "main": "./src/extension.js",

@@ -48,7 +48,7 @@ const manualMap = {
     'health': '❤️', 'ping': '🏓', 'pong': '🏓',
 };
 
-// ─── Log Patterns ─────────────────────────────────────────────────────────────
+// ─── Log Patterns (Optimized for reliability) ────────────────────────────────
 const logPatterns = [
     /(console\.(?:log|error|warn|info|debug)\s*\(\s*)(["'`])(.*?)\2/gi,
     /(print\s*\(\s*)(["'`])(.*?)\2/gi,
@@ -60,6 +60,8 @@ const logPatterns = [
     /(Log\.[deivw]\s*\([^,]+,\s*)(["'`])(.*?)\2/gi,
     /(puts\s+)(["'`])(.*?)\2/gi,
     /(echo\s+)(["'`])(.*?)\2/gi,
+    // Add support for simple log("message") patterns found in some libs
+    /(\b(?:log|error|info|warn|debug)\s*\(\s*)(["'`])(.*?)\2/gi
 ];
 
 // Patterns where logs are typically missing
